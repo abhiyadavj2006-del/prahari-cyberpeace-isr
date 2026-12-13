@@ -4,6 +4,9 @@
 (Shaastra, IIT Madras) · **Track 1: Agentic AI Tools** · Team **abhiyadavj2006**
 Abhi Yadav, BTech CSE, GOEL Institute of Technology and Management, Lucknow
 
+- **Live demo:** https://abhiyadavj2006-del.github.io/prahari-cyberpeace-isr/
+- **Source code:** https://github.com/abhiyadavj2006-del/prahari-cyberpeace-isr
+
 Prahari is an autonomous verification agent for a **simulated** multi-platform feed
 (social posts, messaging forwards, video and audio). Seven specialised agents —
 Ingest → Triage → Provenance → Forensics → Cross-verify → Verdict → Alert — turn
