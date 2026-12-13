@@ -171,6 +171,29 @@ footer b{color:var(--ink-dim)}
   .btn{flex:1}
 }
 
+/* ---------- positioning / honesty notes / what-if ledger ---------- */
+.positioning{color:var(--cyan);font-size:13.5px;font-weight:700;margin-top:8px;max-width:640px;line-height:1.55}
+.ingress-note{margin-top:10px;font-size:12px;color:var(--ink-faint);border-left:3px solid #1e4a5e;padding:5px 10px;background:rgba(56,214,232,.05);border-radius:0 8px 8px 0;line-height:1.55}
+.route-note{margin-top:8px;font-size:13px;color:var(--amber);border:1px solid rgba(255,182,72,.4);background:var(--amber-bg);border-radius:9px;padding:8px 11px;line-height:1.55}
+.route-note b{color:var(--ink)}
+.wi-check{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--cyan);cursor:pointer;padding:4px 0;min-height:28px}
+.wi-check input{width:17px;height:17px;accent-color:#0e7ea8;cursor:pointer;flex:0 0 auto}
+.evidence tr.wi-off td{opacity:.42}
+.whatif{padding:12px;background:rgba(177,140,255,.07);border-top:1px dashed rgba(177,140,255,.45);font-size:13px;color:var(--ink-dim);line-height:1.65;overflow-wrap:anywhere}
+.wi-head{color:var(--ink)}
+.wi-head b{color:var(--violet)}
+.wi-line{margin-top:6px}
+.wi-line b{color:var(--ink)}
+.wi-chip{display:inline-block;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid;margin-right:4px}
+.wi-chip.manipulated{color:var(--red);background:var(--red-bg);border-color:rgba(255,93,108,.5)}
+.wi-chip.authentic{color:var(--green);background:var(--green-bg);border-color:rgba(61,220,132,.45)}
+.wi-chip.uncertain{color:var(--amber);background:var(--amber-bg);border-color:rgba(255,182,72,.5)}
+.wi-chip.disclosed{color:var(--violet);background:var(--violet-bg);border-color:rgba(177,140,255,.5)}
+.wi-reset{margin-top:9px;background:transparent;border:1px solid var(--violet);color:var(--violet);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;min-height:40px}
+.wi-reset:hover{background:var(--violet-bg)}
+.stability{padding:11px 12px;background:rgba(10,15,26,.6);border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-dim);line-height:1.65;overflow-wrap:anywhere}
+.stability b{color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -186,6 +209,7 @@ footer b{color:var(--ink-dim)}
         <h1>PRAHARI <span class="hi">प्रहरी</span></h1>
         <p class="tagline" data-i18n="tagline"><b>The sentinel agent that catches the fake before it spreads.</b><br>
         Autonomous verification over simulated social, messaging &amp; video feeds — Hindi-first, evidence-led, honest about uncertainty.</p>
+        <p class="positioning" data-i18n="positioning">Detectors score pixels. LLM wrappers guess. PRAHARI verdicts the post — in Hindi, with evidence, and abstains when unsure.</p>
         <div class="badges">
           <span class="badge sim" data-i18n="badgeSim">Simulated feed · demo data</span>
           <span class="badge track" data-i18n="badgeTrack">CyberPeace ISR Hackathon · Track 1</span>
@@ -248,9 +272,9 @@ footer b{color:var(--ink-dim)}
     <section class="panel" aria-label="How verdicts work">
       <h2 data-i18n="howH">How a verdict is earned</h2>
       <ul class="how">
-        <li data-i18n="how1"><b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present.</li>
+        <li data-i18n="how1"><b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present. C2PA proves <b>origin, not truth</b> — the claim check still runs on signed media.</li>
         <li data-i18n="how2"><b>Then forensics:</b> face/voice artefacts, lip-sync offset, metadata &amp; encoder fingerprints.</li>
-        <li data-i18n="how3"><b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base.</li>
+        <li data-i18n="how3"><b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base. A novel claim with no KB match is <b>missing evidence, not fake</b> — it escalates, never auto-labels.</li>
         <li data-i18n="how4"><b>Evidence fusion:</b> each signal votes with a reliability weight (log-odds). Missing signals lower confidence — they never default to “fake”.</li>
         <li data-i18n="how5"><b>Abstention band:</b> posterior 35–65% or thin evidence → <b>Uncertain — escalate</b>, with the full evidence ledger attached.</li>
       </ul>
@@ -571,14 +595,20 @@ var ITEMS = [
    For uncertain items the card shows ESCALATION confidence instead:
    (1 - agreement) x coverage factor — confidence that a human must
    decide, NOT confidence in a verdict that was abstained from.      */
-function fuse(item) {
+/* opts (what-if / sensitivity only; omitted = original verdict path):
+   opts.off  = {signalIndex: true} signals treated as unavailable
+   opts.wMul = [factor per signalIndex] reliability-weight multipliers */
+function fuse(item, opts) {
+  var off = (opts && opts.off) || {};
+  var wMul = (opts && opts.wMul) || null;
   var L = 0, wAvail = 0, wTotal = 0, rows = [];
-  item.signals.forEach(function (s) {
-    var wEff = s.w;
-    if (s.fam === "Forensics" && typeof item.quality === "number") wEff = s.w * item.quality;
-    wTotal += s.w;
-    if (s.p === null || s.p === undefined) {
-      rows.push({ s: s, wEff: 0, contrib: null });
+  item.signals.forEach(function (s, idx) {
+    var wBase = wMul ? s.w * wMul[idx] : s.w;
+    var wEff = wBase;
+    if (s.fam === "Forensics" && typeof item.quality === "number") wEff = wBase * item.quality;
+    wTotal += wBase;
+    if (off[idx] || s.p === null || s.p === undefined) {
+      rows.push({ s: s, wEff: 0, contrib: null, off: !!off[idx] });
       return;
     }
     var p = Math.min(0.99, Math.max(0.01, s.p));
@@ -611,15 +641,57 @@ function riskScore(item) {
   return Math.round(Math.min(100, r));
 }
 
+/* Stability, computed live from fuse() — never hardcoded.
+   (a) 200 deterministic trials, every signal weight perturbed by a
+       uniform factor in [0.7, 1.3] (±30%); seeded PRNG so the number
+       is reproducible. (b) leave-one-signal-out over available signals.
+   For disclosed-AI the verdict is declaration-based, so stability is
+   measured on the fusion posterior staying >= 65% instead.          */
+function stability(item) {
+  var orig = fuse(item);
+  function holds(r) {
+    return item.disclosedAI ? r.posterior >= 0.65 : r.verdict === orig.verdict;
+  }
+  var seed = 0;
+  for (var i = 0; i < item.id.length; i++) seed = (seed * 31 + item.id.charCodeAt(i)) >>> 0;
+  function rnd() { /* mulberry32 */
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    var t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  var trials = 200, stable = 0;
+  for (var k = 0; k < trials; k++) {
+    var wMul = item.signals.map(function () { return 0.7 + 0.6 * rnd(); });
+    if (holds(fuse(item, { wMul: wMul }))) stable++;
+  }
+  var losoTotal = 0, losoStable = 0, losoFlip = null;
+  item.signals.forEach(function (s, idx) {
+    if (s.p === null || s.p === undefined) return;
+    losoTotal++;
+    var off = {}; off[idx] = true;
+    if (holds(fuse(item, { off: off }))) losoStable++;
+    else if (!losoFlip) losoFlip = s.name;
+  });
+  return { pct: Math.round(1000 * stable / trials) / 10, trials: trials,
+           losoStable: losoStable, losoTotal: losoTotal, losoFlip: losoFlip };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { ITEMS: ITEMS, STAGES: STAGES, fuse: fuse, riskScore: riskScore };
+  module.exports = { ITEMS: ITEMS, STAGES: STAGES, fuse: fuse, riskScore: riskScore, stability: stability };
 }
 
 /* ---------------- browser UI ---------------- */
 if (typeof document !== "undefined") {
-  var state = { lang: "en", processed: {}, order: [], running: false, filter: "all", openEv: {} };
+  /* whatIf: {itemId: {signalIndex: true}} — per-card exploratory toggles.
+     Kept strictly separate from state.processed: main verdicts, counts
+     and queue are never touched by what-if exploration. */
+  var state = { lang: "en", processed: {}, order: [], running: false, filter: "all", openEv: {}, whatIf: {} };
+  var stabCache = {};
   var UI = {
     en: { tagline: "<b>The sentinel agent that catches the fake before it spreads.</b><br>Autonomous verification over simulated social, messaging &amp; video feeds — Hindi-first, evidence-led, honest about uncertainty.",
+      positioning: "Detectors score pixels. LLM wrappers guess. PRAHARI verdicts the post — in Hindi, with evidence, and abstains when unsure.",
       badgeSim: "Simulated feed · demo data", badgeTrack: "CyberPeace ISR Hackathon · Track 1", badgeTeam: "Team abhiyadavj2006",
       pipelineH: "Agent pipeline — seven specialised agents, one auditable verdict",
       feedH: "Simulated multi-platform feed",
@@ -629,9 +701,9 @@ if (typeof document !== "undefined") {
       cUnc: "Uncertain → human", cDisc: "AI-made, disclosed",
       queueH: "Alert queue — reach × velocity × harm", noAlerts: "No alerts yet.",
       howH: "How a verdict is earned",
-      how1: "<b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present.",
+      how1: "<b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present. C2PA proves <b>origin, not truth</b> — the claim check still runs on signed media.",
       how2: "<b>Then forensics:</b> face/voice artefacts, lip-sync offset, metadata &amp; encoder fingerprints.",
-      how3: "<b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base.",
+      how3: "<b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base. A novel claim with no KB match is <b>missing evidence, not fake</b> — it escalates, never auto-labels.",
       how4: "<b>Evidence fusion:</b> each signal votes with a reliability weight (log-odds). Missing signals lower confidence — they never default to \u201cfake\u201d.",
       how5: "<b>Abstention band:</b> posterior 35–65% or thin evidence → <b>Uncertain — escalate</b>, with the full evidence ledger attached.",
       logH: "Audit log", logIdle: "Prahari idle. Awaiting run.",
@@ -639,6 +711,7 @@ if (typeof document !== "undefined") {
       gtLabel: "show demo ground-truth labels",
       run: "▶ Run Prahari", step: "Step ▸", reset: "Reset", done: "✓ Feed processed" },
     hi: { tagline: "<b>नकली के फैलने से पहले पकड़ने वाला प्रहरी एजेंट।</b><br>सिम्युलेटेड सोशल, मैसेजिंग और वीडियो फ़ीड पर स्वचालित सत्यापन — हिंदी-प्रथम, सबूत-आधारित, अनिश्चितता में ईमानदार।",
+      positioning: "डिटेक्टर पिक्सेल को स्कोर करते हैं। LLM रैपर अंदाज़ा लगाते हैं। PRAHARI पोस्ट पर निर्णय देता है — हिंदी में, सबूत के साथ, और अनिश्चित होने पर रुक जाता है।",
       badgeSim: "सिम्युलेटेड फ़ीड · डेमो डेटा", badgeTrack: "CyberPeace ISR हैकाथॉन · ट्रैक 1", badgeTeam: "टीम abhiyadavj2006",
       pipelineH: "एजेंट पाइपलाइन — सात विशेषज्ञ एजेंट, एक ऑडिट-योग्य निर्णय",
       feedH: "सिम्युलेटेड मल्टी-प्लेटफ़ॉर्म फ़ीड",
@@ -648,9 +721,9 @@ if (typeof document !== "undefined") {
       cUnc: "अनिश्चित → मानव", cDisc: "AI-निर्मित, घोषित",
       queueH: "अलर्ट कतार — पहुँच × गति × हानि", noAlerts: "अभी कोई अलर्ट नहीं।",
       howH: "निर्णय कैसे मिलता है",
-      how1: "<b>पहले प्रोवेनेंस:</b> C2PA क्रेडेंशियल और वॉटरमार्क पिक्सेल से पहले जाँचे जाते हैं — सस्ते, मौजूद हों तो मज़बूत।",
+      how1: "<b>पहले प्रोवेनेंस:</b> C2PA क्रेडेंशियल और वॉटरमार्क पिक्सेल से पहले जाँचे जाते हैं — सस्ते, मौजूद हों तो मज़बूत। C2PA <b>मूल साबित करता है, सच नहीं</b> — हस्ताक्षरित मीडिया पर भी दावा-जाँच चलती है।",
       how2: "<b>फिर फॉरेंसिक्स:</b> चेहरा/आवाज़ के निशान, लिप-सिंक अंतर, मेटाडेटा और एन्कोडर फ़िंगरप्रिंट।",
-      how3: "<b>फिर दावा:</b> हिंदी / हिंग्लिश / अंग्रेज़ी दावा निकालकर फैक्ट-चेक ज्ञान-कोश से जाँचा जाता है।",
+      how3: "<b>फिर दावा:</b> हिंदी / हिंग्लिश / अंग्रेज़ी दावा निकालकर फैक्ट-चेक ज्ञान-कोश से जाँचा जाता है। KB में मेल न खाने वाला नया दावा <b>गायब सबूत है, फर्जी नहीं</b> — वह मानव-जाँच को जाता है, कभी स्वतः लेबल नहीं होता।",
       how4: "<b>सबूत-फ्यूज़न:</b> हर संकेत विश्वसनीयता-वज़न के साथ वोट देता है (log-odds)। गायब संकेत आत्मविश्वास घटाते हैं — वे कभी \u201cफर्जी\u201d नहीं मानते।",
       how5: "<b>अनिश्चितता बैंड:</b> posterior 35–65% या पतला सबूत → <b>अनिश्चित — मानव जाँच</b>, पूरी सबूत-पंजी के साथ।",
       logH: "ऑडिट लॉग", logIdle: "प्रहरी निष्क्रिय है। रन की प्रतीक्षा।",
@@ -685,15 +758,78 @@ if (typeof document !== "undefined") {
     }).join("");
   }
 
+  function whatIfOff(item) { return state.whatIf[item.id] || {}; }
+  function whatIfActive(item) { return Object.keys(whatIfOff(item)).length > 0; }
+
+  /* Live what-if result for one card. Pure recompute via fuse() with the
+     toggled-off signals treated as unavailable; state.processed and the
+     dashboard counts are not read or written here. */
+  function whatIfResultHTML(item, res) {
+    var hi = state.lang === "hi";
+    var head = "<b>" + (hi ? "क्या-हो-अगर (सिम्युलेटेड)" : "What-if (simulated)") + "</b> — " +
+      (hi ? "कोई संकेत बंद करके देखें कि निर्णय कैसे बदलता है। मुख्य निर्णय और गिनती नहीं बदलती।"
+          : "untick a signal to see what would change this verdict. The main verdict and counts do not change.");
+    if (!whatIfActive(item)) {
+      return "<div class='wi-head'>" + head + "</div>" +
+        "<div class='wi-line'>" + (hi ? "सभी उपलब्ध संकेत चालू हैं — यह मूल निर्णय है: "
+                                      : "All available signals on — this is the original verdict: ") +
+        "<b>" + esc(hi ? VERDICT[res.verdict].hi : VERDICT[res.verdict].en) + "</b> · P(manipulated) " +
+        Math.min(99, Math.round(res.posterior * 100)) + "% · " + (hi ? "कवरेज " : "coverage ") +
+        Math.round(res.coverage * 100) + "% · " + confLabel(res) + " " + res.confidence + "%</div>";
+    }
+    var w = fuse(item, { off: whatIfOff(item) });
+    var offNames = Object.keys(whatIfOff(item)).map(function (i) { return item.signals[i].name; }).join(", ");
+    var changed = w.verdict !== res.verdict;
+    return "<div class='wi-head'>" + head + "</div>" +
+      "<div class='wi-line'><span class='wi-chip " + w.verdict + "'>" +
+        esc(hi ? VERDICT[w.verdict].hi : VERDICT[w.verdict].en) + "</span> " +
+        "P(manipulated) <b>" + Math.min(99, Math.round(w.posterior * 100)) + "%</b> (" +
+        (hi ? "मूल " : "was ") + Math.min(99, Math.round(res.posterior * 100)) + "%) · " +
+        (hi ? "कवरेज " : "coverage ") + "<b>" + Math.round(w.coverage * 100) + "%</b> (" +
+        (hi ? "मूल " : "was ") + Math.round(res.coverage * 100) + "%) · " +
+        confLabel(w) + " <b>" + w.confidence + "%</b> (" + (hi ? "मूल " : "was ") + res.confidence + "%)</div>" +
+      "<div class='wi-line'>" + (hi ? "बंद संकेत: " : "Signals off: ") + esc(offNames) + " · " +
+        (changed ? (hi ? "<b>निर्णय बदल गया</b> (केवल इस क्या-हो-अगर में)।"
+                       : "<b>Verdict changed</b> (in this what-if only).")
+                 : (hi ? "निर्णय वही रहा।" : "Verdict unchanged.")) +
+        (item.disclosedAI ? (hi ? " घोषित-AI स्थिति रचनाकार की घोषणा से है, फ्यूज़न से नहीं।"
+                                : " Disclosed-AI status comes from the creator's declaration, not fusion.") : "") +
+      "</div>" +
+      "<button class='wi-reset' type='button' data-wi-reset='" + item.id + "'>" +
+        (hi ? "मूल पर लौटें" : "Reset to original") + "</button>";
+  }
+
+  function stabilityHTML(item) {
+    var hi = state.lang === "hi";
+    if (!stabCache[item.id]) stabCache[item.id] = stability(item);
+    var st = stabCache[item.id];
+    var base = item.disclosedAI
+      ? (hi ? "घोषित-AI स्थिति घोषणा-आधारित है; फ्यूज़न P ≥ 65% रहा"
+            : "disclosed status is declaration-based; fusion P stayed ≥ 65% in")
+      : (hi ? "निर्णय स्थिर रहा" : "verdict unchanged in");
+    var loso = (hi ? "एक-संकेत-हटाओ जाँच: " : "leave-one-signal-out: ") +
+      st.losoStable + "/" + st.losoTotal + (hi ? " स्थिर" : " stable") +
+      (st.losoFlip ? (hi ? " (केवल “" + st.losoFlip + "” हटाने से बदलता है)"
+                         : " (only removing “" + st.losoFlip + "” flips it)") : "");
+    return "<div class='stability'><b>" + (hi ? "स्थिरता (लाइव गणना):" : "Stability (computed live):") +
+      "</b> " + base + " <b>" + st.pct + "%</b> " +
+      (hi ? "परीक्षणों में (सभी वज़न ±30%, " + st.trials + " परीक्षण) · "
+          : "of trials (all weights ±30%, " + st.trials + " trials) · ") + loso + ".</div>";
+  }
+
   function evidenceHTML(item, res) {
     var hi = state.lang === "hi";
-    var rows = res.rows.map(function (r) {
+    var off = whatIfOff(item);
+    var rows = res.rows.map(function (r, idx) {
       var s = r.s, dir, cls;
       if (r.contrib === null) { dir = hi ? "उपलब्ध नहीं" : "unavailable"; cls = "na"; }
       else if (s.p >= 0.5) { dir = "▲ " + (hi ? "फर्जी की ओर" : "toward fake") + " " + Math.round(s.p * 100) + "%"; cls = "bad"; }
       else { dir = "▼ " + (hi ? "असली की ओर" : "toward real") + " " + Math.round((1 - s.p) * 100) + "%"; cls = "good"; }
       var wtxt = r.contrib === null ? "—" : "w " + r.wEff.toFixed(2);
-      return "<tr><td>" + esc(s.name) + "<br><span style='color:var(--ink-faint);font-weight:400;font-size:11.5px'>" + esc(s.fam) + "</span></td>" +
+      var toggle = r.contrib === null ? "" :
+        "<label class='wi-check'><input type='checkbox' data-wi='" + item.id + ":" + idx + "'" +
+        (off[idx] ? "" : " checked") + "> " + (hi ? "शामिल" : "include") + "</label>";
+      return "<tr" + (off[idx] ? " class='wi-off'" : "") + "><td>" + esc(s.name) + "<br><span style='color:var(--ink-faint);font-weight:400;font-size:11.5px'>" + esc(s.fam) + "</span>" + toggle + "</td>" +
              "<td>" + esc(hi && s.fh ? s.fh : s.f) + "</td>" +
              "<td class='dir " + cls + "'>" + dir + "<br><span style='color:var(--ink-faint)'>" + wtxt + "</span></td></tr>";
     }).join("");
@@ -721,6 +857,8 @@ if (typeof document !== "undefined") {
     return "<table><thead><tr><th>" + (hi ? "संकेत" : "Signal") + "</th><th>" + (hi ? "निष्कर्ष (सिम्युलेटेड मान)" : "Finding (simulated value)") + "</th><th>" + (hi ? "दिशा · वज़न" : "Direction · weight") + "</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
       "<div class='fusion'>" + esc(fusion) + "</div>" +
+      "<div class='whatif' id='wi-" + item.id + "'>" + whatIfResultHTML(item, res) + "</div>" +
+      stabilityHTML(item) +
       "<div class='explain'><span class='k'>" + (hi ? "प्रहरी की व्याख्या" : "Prahari's explanation") + "</span>" +
       esc(hi ? item.explainHi : item.explain) + "</div>";
   }
@@ -741,6 +879,11 @@ if (typeof document !== "undefined") {
         "<div class='conf'><div class='lab'><span>" + confLabel(res) + "</span><span>" + res.confidence + "%</span></div>" +
         "<div class='bar'><i class='" + res.verdict + "' style='width:" + res.confidence + "%'></i></div></div></div>" +
         "<p class='action'><b>" + (hi ? "कार्रवाई:" : "Action:") + "</b> " + esc(hi && item.actionHi ? item.actionHi : item.action) + "</p>" +
+        (res.verdict === "uncertain"
+          ? "<p class='route-note'><b>" + (hi ? "रूटिंग प्रस्ताव:" : "Routing proposal:") + "</b> " +
+            (hi ? "मानव समीक्षा कतार → PIB Fact Check / BOOM-प्रकार की फैक्ट-चेक डेस्क (केवल प्रस्ताव — इस डेमो से कोई लाइव सबमिशन नहीं)।"
+                : "human review queue → PIB Fact Check / BOOM-type fact-check desk (proposal only — no live submission from this demo).") + "</p>"
+          : "") +
         "<button class='ev-toggle' type='button' data-ev='" + item.id + "' aria-expanded='false'>" +
           (hi ? "सबूत-पंजी देखें ▾" : "Evidence ledger ▾") + "</button>" +
         "<div class='evidence' id='ev-" + item.id + "'>" + evidenceHTML(item, res) + "</div>" +
@@ -755,7 +898,12 @@ if (typeof document !== "undefined") {
       "<h3>" + esc(item.title) + "</h3><p class='body'>" + esc(item.body) + "</p>" + media +
       "<div class='stats'><span>" + (hi2 ? "पहुँच" : "reach") + " <b>" + fmt(item.reach) + "</b></span>" +
       "<span>" + (hi2 ? "गति" : "velocity") + " <b>" + fmt(item.velocity) + (hi2 ? "/घंटा" : "/hr") + "</b></span>" +
-      "<span>" + (hi2 ? "हानि वर्ग" : "harm class") + " <b>" + item.harm + "/5</b></span></div>" + verdict + "</article>";
+      "<span>" + (hi2 ? "हानि वर्ग" : "harm class") + " <b>" + item.harm + "/5</b></span></div>" +
+      (item.plat === "msg"
+        ? "<p class='ingress-note'>" + (hi2
+            ? "प्रवेश: केवल टिपलाइन / उपयोगकर्ता द्वारा भेजा गया फ़ॉरवर्ड — एन्क्रिप्टेड चैट नहीं पढ़ी जातीं; पहुँच/गति रिपोर्टर के अनुमान हैं, प्लेटफ़ॉर्म टेलीमेट्री नहीं।"
+            : "Ingress: tipline / user-submitted forward only — encrypted chats are not read; reach/velocity are reporter-supplied estimates, not platform telemetry.") + "</p>"
+        : "") + verdict + "</article>";
   }
 
   function applyFilter() {
@@ -766,6 +914,25 @@ if (typeof document !== "undefined") {
       else if (f !== "all") show = !!res && res.verdict === f;
       el.classList.toggle("hidden", !show);
     });
+  }
+
+  /* Update only this card's what-if panel + row dimming. Deliberately
+     does NOT call refresh()/renderDash(): main verdicts and counts
+     must stay exactly as the run left them. */
+  function refreshWhatIf(item) {
+    var res = state.processed[item.id]; if (!res) return;
+    var box = $("wi-" + item.id);
+    if (box) box.innerHTML = whatIfResultHTML(item, res);
+    var off = whatIfOff(item);
+    document.querySelectorAll("[data-wi^='" + item.id + ":']").forEach(function (cb) {
+      var idx = cb.getAttribute("data-wi").split(":")[1];
+      cb.checked = !off[idx];
+      var tr = cb.closest("tr");
+      if (tr) tr.classList.toggle("wi-off", !!off[idx]);
+    });
+  }
+  function clearWhatIf(item) {
+    if (state.whatIf[item.id]) { delete state.whatIf[item.id]; refreshWhatIf(item); }
   }
 
   function renderFeed() {
@@ -781,8 +948,31 @@ if (typeof document !== "undefined") {
         var panel = $("ev-" + id);
         var open = panel.classList.toggle("open");
         state.openEv[id] = open;
+        if (!open) { /* closing the ledger restores the original */
+          var it0 = ITEMS.filter(function (x) { return x.id === id; })[0];
+          if (it0) clearWhatIf(it0);
+        }
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = (state.lang === "hi" ? "सबूत-पंजी देखें " : "Evidence ledger ") + (open ? "▴" : "▾");
+      });
+    });
+    document.querySelectorAll("[data-wi]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var parts = cb.getAttribute("data-wi").split(":");
+        var item = ITEMS.filter(function (x) { return x.id === parts[0]; })[0];
+        if (!item) return;
+        if (!state.whatIf[item.id]) state.whatIf[item.id] = {};
+        if (cb.checked) delete state.whatIf[item.id][parts[1]];
+        else state.whatIf[item.id][parts[1]] = true;
+        if (!Object.keys(state.whatIf[item.id]).length) delete state.whatIf[item.id];
+        refreshWhatIf(item);
+      });
+    });
+    document.querySelectorAll(".whatif").forEach(function (box) {
+      box.addEventListener("click", function (e) {
+        var rb = e.target.closest("[data-wi-reset]"); if (!rb) return;
+        var item = ITEMS.filter(function (x) { return x.id === rb.getAttribute("data-wi-reset"); })[0];
+        if (item) clearWhatIf(item);
       });
     });
     applyFilter();
@@ -902,7 +1092,7 @@ if (typeof document !== "undefined") {
   }
 
   function reset() {
-    state.processed = {}; state.order = []; state.openEv = {};
+    state.processed = {}; state.order = []; state.openEv = {}; state.whatIf = {};
     setStage(0, "reset");
     $("log").innerHTML = "<span class='t'>--:--:--</span> " + UI[state.lang].logIdle;
     $("log").dataset.empty = "1";
