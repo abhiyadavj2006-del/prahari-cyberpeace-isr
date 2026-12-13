@@ -184,12 +184,12 @@ footer b{color:var(--ink-dim)}
       </div>
       <div>
         <h1>PRAHARI <span class="hi">प्रहरी</span></h1>
-        <p class="tagline"><b>The sentinel agent that catches the fake before it spreads.</b><br>
+        <p class="tagline" data-i18n="tagline"><b>The sentinel agent that catches the fake before it spreads.</b><br>
         Autonomous verification over simulated social, messaging &amp; video feeds — Hindi-first, evidence-led, honest about uncertainty.</p>
         <div class="badges">
-          <span class="badge sim">Simulated feed · demo data</span>
-          <span class="badge track">CyberPeace ISR Hackathon · Track 1</span>
-          <span class="badge">Team abhiyadavj2006</span>
+          <span class="badge sim" data-i18n="badgeSim">Simulated feed · demo data</span>
+          <span class="badge track" data-i18n="badgeTrack">CyberPeace ISR Hackathon · Track 1</span>
+          <span class="badge" data-i18n="badgeTeam">Team abhiyadavj2006</span>
         </div>
       </div>
     </div>
@@ -206,7 +206,7 @@ footer b{color:var(--ink-dim)}
 </header>
 
 <section class="pipeline" aria-label="Agent pipeline">
-  <h2>Agent pipeline — seven specialised agents, one auditable verdict</h2>
+  <h2 data-i18n="pipelineH">Agent pipeline — seven specialised agents, one auditable verdict</h2>
   <div class="stages" id="stages"></div>
 </section>
 
@@ -214,15 +214,15 @@ footer b{color:var(--ink-dim)}
   <main>
     <div class="col-head">
       <div>
-        <h2>Simulated multi-platform feed</h2>
-        <div class="sub">12 fictional items · social posts, messaging forwards, video &amp; audio · no real people, no real data</div>
+        <h2 data-i18n="feedH">Simulated multi-platform feed</h2>
+        <div class="sub" data-i18n="feedSub">12 fictional items · social posts, messaging forwards, video &amp; audio · no real people, no real data</div>
       </div>
       <div class="filters" id="filters">
-        <button class="chip on" data-f="all" type="button">All</button>
-        <button class="chip" data-f="manipulated" type="button">Manipulated</button>
-        <button class="chip" data-f="authentic" type="button">Authentic</button>
-        <button class="chip" data-f="uncertain" type="button">Escalate</button>
-        <button class="chip" data-f="high" type="button">High risk</button>
+        <button class="chip on" data-f="all" type="button" data-i18n="fAll">All</button>
+        <button class="chip" data-f="manipulated" type="button" data-i18n="fManip">Manipulated</button>
+        <button class="chip" data-f="authentic" type="button" data-i18n="fAuth">Authentic</button>
+        <button class="chip" data-f="uncertain" type="button" data-i18n="fEsc">Escalate</button>
+        <button class="chip" data-f="high" type="button" data-i18n="fHigh">High risk</button>
       </div>
     </div>
     <div class="feed" id="feed"></div>
@@ -230,43 +230,43 @@ footer b{color:var(--ink-dim)}
 
   <aside class="dash">
     <section class="panel" aria-label="Verdict summary">
-      <h2>Situational picture</h2>
+      <h2 data-i18n="dashH">Situational picture</h2>
       <div class="counts">
-        <div class="count manipulated"><div class="num" id="c-manipulated">–</div><div class="lab">Likely manipulated</div></div>
-        <div class="count authentic"><div class="num" id="c-authentic">–</div><div class="lab">Likely authentic</div></div>
-        <div class="count uncertain"><div class="num" id="c-uncertain">–</div><div class="lab">Uncertain → human</div></div>
-        <div class="count disclosed"><div class="num" id="c-disclosed">–</div><div class="lab">AI-made, disclosed</div></div>
+        <div class="count manipulated"><div class="num" id="c-manipulated">–</div><div class="lab" data-i18n="cManip">Likely manipulated</div></div>
+        <div class="count authentic"><div class="num" id="c-authentic">–</div><div class="lab" data-i18n="cAuth">Likely authentic</div></div>
+        <div class="count uncertain"><div class="num" id="c-uncertain">–</div><div class="lab" data-i18n="cUnc">Uncertain → human</div></div>
+        <div class="count disclosed"><div class="num" id="c-disclosed">–</div><div class="lab" data-i18n="cDisc">AI-made, disclosed</div></div>
       </div>
       <p class="empty" id="dash-note" style="margin-top:11px">Run the agent to build the picture. Prahari never forces a verdict — weak evidence is escalated to a human.</p>
     </section>
 
     <section class="panel" aria-label="Priority queue">
-      <h2>Alert queue — reach × velocity × harm</h2>
+      <h2 data-i18n="queueH">Alert queue — reach × velocity × harm</h2>
       <div class="queue" id="queue"><p class="empty">No alerts yet.</p></div>
     </section>
 
     <section class="panel" aria-label="How verdicts work">
-      <h2>How a verdict is earned</h2>
+      <h2 data-i18n="howH">How a verdict is earned</h2>
       <ul class="how">
-        <li><b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present.</li>
-        <li><b>Then forensics:</b> face/voice artefacts, lip-sync offset, metadata &amp; encoder fingerprints.</li>
-        <li><b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base.</li>
-        <li><b>Evidence fusion:</b> each signal votes with a reliability weight (log-odds). Missing signals lower confidence — they never default to “fake”.</li>
-        <li><b>Abstention band:</b> posterior 35–65% or thin evidence → <b>Uncertain — escalate</b>, with the full evidence ledger attached.</li>
+        <li data-i18n="how1"><b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present.</li>
+        <li data-i18n="how2"><b>Then forensics:</b> face/voice artefacts, lip-sync offset, metadata &amp; encoder fingerprints.</li>
+        <li data-i18n="how3"><b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base.</li>
+        <li data-i18n="how4"><b>Evidence fusion:</b> each signal votes with a reliability weight (log-odds). Missing signals lower confidence — they never default to “fake”.</li>
+        <li data-i18n="how5"><b>Abstention band:</b> posterior 35–65% or thin evidence → <b>Uncertain — escalate</b>, with the full evidence ledger attached.</li>
       </ul>
     </section>
 
     <section class="panel" aria-label="Audit log">
-      <h2>Audit log</h2>
+      <h2 data-i18n="logH">Audit log</h2>
       <div class="log" id="log"><span class="t">--:--:--</span> Prahari idle. Awaiting run.</div>
     </section>
   </aside>
 </div>
 
 <footer>
-  <p><b>Honesty note.</b> This is a Round-1 demo. The feed items, personas and per-signal values are <b>simulated</b> to show the agent's workflow end-to-end; the triage scoring, evidence fusion, confidence and abstention logic running in your browser are the real design. No live scraping, no real personal data, sandbox only — per hackathon rules. At the finale the same pipeline runs against the organisers' fresh simulated feed with real detectors plugged into the forensics stage.</p>
+  <p data-i18n="honesty"><b>Honesty note.</b> This is a Round-1 demo. The feed items, personas and per-signal values are <b>simulated</b> to show the agent's workflow end-to-end; the triage scoring, evidence fusion, confidence and abstention logic running in your browser are the real design. No live scraping, no real personal data, sandbox only — per hackathon rules. At the finale the same pipeline runs against the organisers' fresh simulated feed with real detectors plugged into the forensics stage.</p>
   <p style="margin-top:8px"><b>Prahari</b> · Team abhiyadavj2006 · Abhi Yadav, BTech CSE, GOEL Institute of Technology and Management, Lucknow · CyberPeace Foundation ISR Innovation Hackathon | Defence Intelligence Summit 2027 (Shaastra, IIT Madras), Track 1: Agentic AI Tools.
-  <label style="margin-left:10px;white-space:nowrap"><input type="checkbox" id="gt-toggle"> show demo ground-truth labels</label></p>
+  <label style="margin-left:10px;white-space:nowrap"><input type="checkbox" id="gt-toggle"> <span data-i18n="gtLabel">show demo ground-truth labels</span></label></p>
 </footer>
 </div>
 <div id="errors"></div>
@@ -284,13 +284,20 @@ if (typeof window !== "undefined") {
 }
 
 var STAGES = [
-  { t: "Ingest",        d: "Normalise post / forward / video into one schema" },
-  { t: "Triage",        d: "Risk = reach × velocity × harm; priority queue" },
-  { t: "Provenance",    d: "C2PA credentials, watermarks, earliest-seen" },
-  { t: "Forensics",     d: "Face / voice artefacts, lip-sync, metadata" },
-  { t: "Cross-verify",  d: "Hindi·Hinglish·English claim vs fact-check KB" },
-  { t: "Verdict",       d: "Weighted evidence fusion + abstention band" },
-  { t: "Alert",         d: "Risk-ranked queue, Hindi correction draft, audit" }
+  { t: "Ingest",        d: "Normalise post / forward / video into one schema",
+    th: "इनजेस्ट",       dh: "पोस्ट / फ़ॉरवर्ड / वीडियो को एक प्रारूप में बदलें" },
+  { t: "Triage",        d: "Risk = reach × velocity × harm; priority queue",
+    th: "ट्रायज",        dh: "जोखिम = पहुँच × गति × हानि; प्राथमिकता कतार" },
+  { t: "Provenance",    d: "C2PA credentials, watermarks, earliest-seen",
+    th: "प्रोवेनेंस",     dh: "C2PA क्रेडेंशियल, वॉटरमार्क, सबसे पुराना स्रोत" },
+  { t: "Forensics",     d: "Face / voice artefacts, lip-sync, metadata",
+    th: "फॉरेंसिक्स",    dh: "चेहरा / आवाज़ के निशान, लिप-सिंक, मेटाडेटा" },
+  { t: "Cross-verify",  d: "Hindi·Hinglish·English claim vs fact-check KB",
+    th: "क्रॉस-वेरिफ़ाई", dh: "हिंदी·हिंग्लिश·अंग्रेज़ी दावा बनाम फैक्ट-चेक KB" },
+  { t: "Verdict",       d: "Weighted evidence fusion + abstention band",
+    th: "निर्णय",        dh: "भारित सबूत-फ्यूज़न + अनिश्चितता बैंड" },
+  { t: "Alert",         d: "Risk-ranked queue, Hindi correction draft, audit",
+    th: "अलर्ट",        dh: "जोखिम-क्रम कतार, हिंदी सुधार-मसौदा, ऑडिट" }
 ];
 
 var VERDICT = {
@@ -325,7 +332,8 @@ var ITEMS = [
   ],
   explain:"Face, lip-sync and claim evidence all point the same way, and the spread pattern is coordinated. Provenance is missing, which caps confidence — but the remaining ledger is one-sided.",
   explainHi:"चेहरा, लिप-सिंक और दावे की जाँच — तीनों एक ही ओर इशारा करते हैं, और फैलाव का पैटर्न समन्वित है। प्रोवेनेंस गायब है इसलिए आत्मविश्वास सीमित है, पर बाकी सबूत एकतरफ़ा हैं।",
-  action:"Alert now · label as manipulated · draft Hindi correction for fact-check partners"
+  action:"Alert now · label as manipulated · draft Hindi correction for fact-check partners",
+  actionHi:"तुरंत अलर्ट · फर्जी/भ्रामक लेबल · फैक्ट-चेक साझेदारों के लिए हिंदी सुधार-मसौदा"
 },
 {
   id:"msg-border", plat:"msg", platLabel:"Messaging forward", handle:"Forwarded many times", when:"26 min ago",
@@ -345,7 +353,8 @@ var ITEMS = [
   ],
   explain:"The pixels are real — the story is not. Earliest-seen provenance and the fact-check ledger outweigh clean image forensics. This is why Prahari verifies the claim, not just the media.",
   explainHi:"तस्वीर असली है — कहानी नहीं। सबसे पुराना स्रोत और फैक्ट-चेक रिकॉर्ड, साफ़ इमेज फॉरेंसिक्स पर भारी पड़ते हैं। इसीलिए प्रहरी सिर्फ़ मीडिया नहीं, दावा भी जाँचता है।",
-  action:"Alert now · Hindi counter-message draft · flag for PIB-style fact-check desk"
+  action:"Alert now · Hindi counter-message draft · flag for PIB-style fact-check desk",
+  actionHi:"तुरंत अलर्ट · हिंदी प्रति-संदेश मसौदा · PIB-शैली फैक्ट-चेक डेस्क को भेजें"
 },
 {
   id:"aud-bank", plat:"msg", platLabel:"Messaging · voice note", handle:"Unknown number", when:"41 min ago",
@@ -363,7 +372,8 @@ var ITEMS = [
   ],
   explain:"Voice artefacts, flat prosody and a textbook fraud script agree. Even if the voice were real, the request itself is the red flag — Prahari weighs both.",
   explainHi:"आवाज़ के निशान, सपाट लहजा और धोखाधड़ी वाली स्क्रिप्ट — तीनों मेल खाते हैं। आवाज़ असली भी होती, तो माँग ही सबसे बड़ा संकेत है।",
-  action:"Label as fraud · Hindi warning draft · suggest reporting to cybercrime helpline 1930"
+  action:"Label as fraud · Hindi warning draft · suggest reporting to cybercrime helpline 1930",
+  actionHi:"धोखाधड़ी लेबल · हिंदी चेतावनी मसौदा · साइबर अपराध हेल्पलाइन 1930 पर रिपोर्ट का सुझाव"
 },
 {
   id:"vid-briefing", plat:"video", platLabel:"Video feed", handle:"@official_briefings", when:"1 hr ago",
@@ -383,7 +393,8 @@ var ITEMS = [
   ],
   explain:"Signed provenance, clean forensics and a corroborated claim. This is what “authentic” looks like when the chain of custody survives.",
   explainHi:"हस्ताक्षरित प्रोवेनेंस, साफ़ फॉरेंसिक्स और पुष्ट दावा। जब अभिरक्षा-श्रृंखला बची रहती है, तो ‘असली’ ऐसा दिखता है।",
-  action:"No action · log as reference authentic"
+  action:"No action · log as reference authentic",
+  actionHi:"कोई कार्रवाई नहीं · संदर्भ-असली के रूप में दर्ज करें"
 },
 {
   id:"img-flood-ai", plat:"social", platLabel:"Social post", handle:"@climate_visuals", when:"2 hrs ago",
@@ -401,7 +412,8 @@ var ITEMS = [
   ],
   explain:"Prahari confirms AI origin — and that the creator declared it. Disclosed AI is not deception; the job is to keep the label attached as it spreads.",
   explainHi:"प्रहरी AI मूल की पुष्टि करता है — और यह भी कि रचनाकार ने घोषणा की थी। घोषित AI धोखा नहीं है; काम है लेबल को फैलाव के साथ बनाए रखना।",
-  action:"Keep AI label attached · no alert"
+  action:"Keep AI label attached · no alert",
+  actionHi:"AI लेबल जुड़ा रखें · कोई अलर्ट नहीं"
 },
 {
   id:"soc-crypto", plat:"social", platLabel:"Social post", handle:"@star_wealth_tips", when:"2 hrs ago",
@@ -421,7 +433,8 @@ var ITEMS = [
   ],
   explain:"Face-swap artefacts plus a known scam claim. Financial-harm items jump the queue even at moderate reach because victims lose money within hours.",
   explainHi:"फेस-स्वैप के निशान और जाना-पहचाना धोखाधड़ी दावा। आर्थिक नुकसान वाले आइटम कतार में आगे रहते हैं क्योंकि पीड़ित घंटों में पैसा गँवाते हैं।",
-  action:"Alert · label as scam · Hinglish warning draft"
+  action:"Alert · label as scam · Hinglish warning draft",
+  actionHi:"अलर्ट · धोखा लेबल · हिंग्लिश चेतावनी मसौदा"
 },
 {
   id:"vid-oldprotest", plat:"video", platLabel:"Video feed", handle:"@city_updates_24x7", when:"3 hrs ago",
@@ -441,7 +454,8 @@ var ITEMS = [
   ],
   explain:"Forensics says “real camera”, provenance says “2022, another city”. Both are true — the manipulation is the caption. Fusion must not let clean pixels veto false context.",
   explainHi:"फॉरेंसिक्स कहता है ‘असली कैमरा’, प्रोवेनेंस कहता है ‘2022, दूसरा शहर’। दोनों सच हैं — हेरफेर कैप्शन में है। साफ़ पिक्सेल झूठे संदर्भ को वीटो नहीं कर सकते।",
-  action:"Label as recycled footage · Hindi context correction draft"
+  action:"Label as recycled footage · Hindi context correction draft",
+  actionHi:"पुराना फुटेज लेबल · हिंदी संदर्भ-सुधार मसौदा"
 },
 {
   id:"soc-examleak", plat:"social", platLabel:"Social post", handle:"@exam_alerts_fast", when:"3 hrs ago",
@@ -459,7 +473,8 @@ var ITEMS = [
   ],
   explain:"Suspicious, but suspicion is not evidence. With no document, no fact-check match and no media to examine, an honest agent escalates instead of guessing.",
   explainHi:"संदिग्ध है, पर संदेह सबूत नहीं होता। न दस्तावेज़, न फैक्ट-चेक मेल, न मीडिया — ईमानदार एजेंट अंदाज़ा लगाने की जगह मानव जाँच को भेजता है।",
-  action:"Escalate to human fact-checker · monitor velocity · no public label yet"
+  action:"Escalate to human fact-checker · monitor velocity · no public label yet",
+  actionHi:"मानव फैक्ट-चेकर को भेजें · गति पर नज़र · अभी कोई सार्वजनिक लेबल नहीं"
 },
 {
   id:"img-screenshot", plat:"social", platLabel:"Social post", handle:"@news_snap_daily", when:"4 hrs ago",
@@ -478,7 +493,8 @@ var ITEMS = [
   ],
   explain:"Compression and screenshotting destroyed the evidence a detector would need. Prahari says so plainly and asks a human to find the original broadcast.",
   explainHi:"कंप्रेशन और स्क्रीनशॉट ने वह सबूत ही मिटा दिया जो डिटेक्टर को चाहिए। प्रहरी यह साफ़ कहता है और मानव से मूल प्रसारण खोजने को कहता है।",
-  action:"Escalate · request original source · hold label"
+  action:"Escalate · request original source · hold label",
+  actionHi:"मानव जाँच · मूल स्रोत माँगें · लेबल रोकें"
 },
 {
   id:"vid-localnews", plat:"video", platLabel:"Video feed", handle:"@lucknow_local_news", when:"5 hrs ago",
@@ -498,7 +514,8 @@ var ITEMS = [
   ],
   explain:"No credentials, yet forensics, metadata and the claim all agree. A provenance-only system would wrongly doubt most Indian local news — fusion avoids that trap.",
   explainHi:"क्रेडेंशियल नहीं, फिर भी फॉरेंसिक्स, मेटाडेटा और दावा सब मेल खाते हैं। केवल प्रोवेनेंस वाला सिस्टम अधिकांश स्थानीय समाचारों पर गलत संदेह करेगा — फ्यूज़न इस जाल से बचाता है।",
-  action:"No action · log"
+  action:"No action · log",
+  actionHi:"कोई कार्रवाई नहीं · दर्ज करें"
 },
 {
   id:"aud-podcast", plat:"video", platLabel:"Video feed · audio", handle:"@gyan_podcast_hindi", when:"6 hrs ago",
@@ -516,7 +533,8 @@ var ITEMS = [
   ],
   explain:"Every available signal is calm. Prahari spends its compute where risk lives — this item clears triage quickly and cheaply.",
   explainHi:"हर उपलब्ध संकेत शांत है। प्रहरी अपनी गणना वहीं खर्च करता है जहाँ जोखिम है — यह आइटम जल्दी और सस्ते में पास हो जाता है।",
-  action:"No action · log"
+  action:"No action · log",
+  actionHi:"कोई कार्रवाई नहीं · दर्ज करें"
 },
 {
   id:"soc-satire", plat:"social", platLabel:"Social post", handle:"@vyangya_times", when:"7 hrs ago",
@@ -535,7 +553,8 @@ var ITEMS = [
   ],
   explain:"The literal claim is false and the intent is declared. Labelling satire as “fake news” is how verification systems lose public trust — Prahari checks intent signals too.",
   explainHi:"शाब्दिक दावा झूठा है और इरादा घोषित है। व्यंग्य को ‘फेक न्यूज़’ कहना ही वह गलती है जिससे सत्यापन प्रणालियाँ भरोसा खोती हैं — प्रहरी इरादे के संकेत भी जाँचता है।",
-  action:"No action · keep satire label attached"
+  action:"No action · keep satire label attached",
+  actionHi:"कोई कार्रवाई नहीं · व्यंग्य लेबल जुड़ा रखें"
 }
 ];
 
@@ -545,7 +564,13 @@ var ITEMS = [
    destroys evidence, so it must also destroy vote strength).
    Posterior >= 0.65 -> manipulated; <= 0.35 -> authentic; between ->
    uncertain. Coverage < 0.45 -> uncertain regardless (thin evidence).
-   Confidence = signal agreement x evidence coverage, capped at 97.   */
+   Agreement = |2P-1| (0 = coin-flip, 1 = one-sided evidence).
+   Coverage factor = 0.7 + 0.3*coverage: missing evidence discounts
+   confidence by up to 30%, it does not zero it (absence != fake).
+   Confidence = agreement x coverage factor, capped at 97.
+   For uncertain items the card shows ESCALATION confidence instead:
+   (1 - agreement) x coverage factor — confidence that a human must
+   decide, NOT confidence in a verdict that was abstained from.      */
 function fuse(item) {
   var L = 0, wAvail = 0, wTotal = 0, rows = [];
   item.signals.forEach(function (s) {
@@ -570,10 +595,12 @@ function fuse(item) {
   else if (posterior <= 0.35) verdict = "authentic";
   else verdict = "uncertain";
   var agreement = Math.abs(posterior - 0.5) * 2;
-  var confidence = Math.min(97, Math.round(100 * agreement * (0.7 + 0.3 * coverage)));
-  if (verdict === "uncertain") confidence = Math.round(100 * (1 - agreement) * (0.7 + 0.3 * coverage));
+  var covFactor = 0.7 + 0.3 * coverage;
+  var confidence = Math.min(97, Math.round(100 * agreement * covFactor));
+  if (verdict === "uncertain") confidence = Math.round(100 * (1 - agreement) * covFactor);
   return { posterior: posterior, coverage: coverage, verdict: verdict,
-           confidence: confidence, logOdds: L, rows: rows };
+           confidence: confidence, agreement: agreement, covFactor: covFactor,
+           logOdds: L, rows: rows };
 }
 
 /* Triage risk: reach (log) + velocity + harm, 0..100 */
@@ -590,7 +617,56 @@ if (typeof module !== "undefined" && module.exports) {
 
 /* ---------------- browser UI ---------------- */
 if (typeof document !== "undefined") {
-  var state = { lang: "en", processed: {}, order: [], running: false, filter: "all" };
+  var state = { lang: "en", processed: {}, order: [], running: false, filter: "all", openEv: {} };
+  var UI = {
+    en: { tagline: "<b>The sentinel agent that catches the fake before it spreads.</b><br>Autonomous verification over simulated social, messaging &amp; video feeds — Hindi-first, evidence-led, honest about uncertainty.",
+      badgeSim: "Simulated feed · demo data", badgeTrack: "CyberPeace ISR Hackathon · Track 1", badgeTeam: "Team abhiyadavj2006",
+      pipelineH: "Agent pipeline — seven specialised agents, one auditable verdict",
+      feedH: "Simulated multi-platform feed",
+      feedSub: "12 fictional items · social posts, messaging forwards, video &amp; audio · no real people, no real data",
+      fAll: "All", fManip: "Manipulated", fAuth: "Authentic", fEsc: "Escalate", fHigh: "High risk",
+      dashH: "Situational picture", cManip: "Likely manipulated", cAuth: "Likely authentic",
+      cUnc: "Uncertain → human", cDisc: "AI-made, disclosed",
+      queueH: "Alert queue — reach × velocity × harm", noAlerts: "No alerts yet.",
+      howH: "How a verdict is earned",
+      how1: "<b>Provenance first:</b> C2PA credentials &amp; watermarks are checked before pixels — cheap, strong when present.",
+      how2: "<b>Then forensics:</b> face/voice artefacts, lip-sync offset, metadata &amp; encoder fingerprints.",
+      how3: "<b>Then the claim:</b> Hindi / Hinglish / English claim extraction, checked against a fact-check knowledge base.",
+      how4: "<b>Evidence fusion:</b> each signal votes with a reliability weight (log-odds). Missing signals lower confidence — they never default to \u201cfake\u201d.",
+      how5: "<b>Abstention band:</b> posterior 35–65% or thin evidence → <b>Uncertain — escalate</b>, with the full evidence ledger attached.",
+      logH: "Audit log", logIdle: "Prahari idle. Awaiting run.",
+      honesty: "<b>Honesty note.</b> This is a Round-1 demo. The feed items, personas and per-signal values are <b>simulated</b> to show the agent\u2019s workflow end-to-end; the triage scoring, evidence fusion, confidence and abstention logic running in your browser are the real design. No live scraping, no real personal data, sandbox only — per hackathon rules. At the finale the same pipeline runs against the organisers\u2019 fresh simulated feed with real detectors plugged into the forensics stage.",
+      gtLabel: "show demo ground-truth labels",
+      run: "▶ Run Prahari", step: "Step ▸", reset: "Reset", done: "✓ Feed processed" },
+    hi: { tagline: "<b>नकली के फैलने से पहले पकड़ने वाला प्रहरी एजेंट।</b><br>सिम्युलेटेड सोशल, मैसेजिंग और वीडियो फ़ीड पर स्वचालित सत्यापन — हिंदी-प्रथम, सबूत-आधारित, अनिश्चितता में ईमानदार।",
+      badgeSim: "सिम्युलेटेड फ़ीड · डेमो डेटा", badgeTrack: "CyberPeace ISR हैकाथॉन · ट्रैक 1", badgeTeam: "टीम abhiyadavj2006",
+      pipelineH: "एजेंट पाइपलाइन — सात विशेषज्ञ एजेंट, एक ऑडिट-योग्य निर्णय",
+      feedH: "सिम्युलेटेड मल्टी-प्लेटफ़ॉर्म फ़ीड",
+      feedSub: "12 काल्पनिक आइटम · सोशल पोस्ट, मैसेजिंग फ़ॉरवर्ड, वीडियो और ऑडियो · कोई असली व्यक्ति या डेटा नहीं",
+      fAll: "सभी", fManip: "फर्जी / भ्रामक", fAuth: "असली", fEsc: "मानव जाँच", fHigh: "उच्च जोखिम",
+      dashH: "स्थिति-चित्र", cManip: "संभवतः फर्जी", cAuth: "संभवतः असली",
+      cUnc: "अनिश्चित → मानव", cDisc: "AI-निर्मित, घोषित",
+      queueH: "अलर्ट कतार — पहुँच × गति × हानि", noAlerts: "अभी कोई अलर्ट नहीं।",
+      howH: "निर्णय कैसे मिलता है",
+      how1: "<b>पहले प्रोवेनेंस:</b> C2PA क्रेडेंशियल और वॉटरमार्क पिक्सेल से पहले जाँचे जाते हैं — सस्ते, मौजूद हों तो मज़बूत।",
+      how2: "<b>फिर फॉरेंसिक्स:</b> चेहरा/आवाज़ के निशान, लिप-सिंक अंतर, मेटाडेटा और एन्कोडर फ़िंगरप्रिंट।",
+      how3: "<b>फिर दावा:</b> हिंदी / हिंग्लिश / अंग्रेज़ी दावा निकालकर फैक्ट-चेक ज्ञान-कोश से जाँचा जाता है।",
+      how4: "<b>सबूत-फ्यूज़न:</b> हर संकेत विश्वसनीयता-वज़न के साथ वोट देता है (log-odds)। गायब संकेत आत्मविश्वास घटाते हैं — वे कभी \u201cफर्जी\u201d नहीं मानते।",
+      how5: "<b>अनिश्चितता बैंड:</b> posterior 35–65% या पतला सबूत → <b>अनिश्चित — मानव जाँच</b>, पूरी सबूत-पंजी के साथ।",
+      logH: "ऑडिट लॉग", logIdle: "प्रहरी निष्क्रिय है। रन की प्रतीक्षा।",
+      honesty: "<b>ईमानदारी नोट।</b> यह राउंड-1 डेमो है। फ़ीड आइटम, व्यक्तित्व और प्रति-संकेत मान <b>सिम्युलेटेड</b> हैं; आपके ब्राउज़र में चल रहे ट्रायज स्कोरिंग, सबूत-फ्यूज़न, आत्मविश्वास और अनिश्चितता तर्क असली डिज़ाइन हैं। कोई लाइव स्क्रैपिंग नहीं, कोई असली निजी डेटा नहीं, केवल सैंडबॉक्स — हैकाथॉन नियमों के अनुसार। फ़ाइनल में यही पाइपलाइन आयोजकों की ताज़ा सिम्युलेटेड फ़ीड पर असली डिटेक्टरों के साथ चलेगी।",
+      gtLabel: "डेमो ग्राउंड-ट्रुथ लेबल दिखाएँ",
+      run: "▶ प्रहरी चलाएँ", step: "एक-एक करके ▸", reset: "रीसेट", done: "✓ फ़ीड पूर्ण" }
+  };
+  var PLAT_HI = { "Video feed": "वीडियो फ़ीड", "Messaging forward": "मैसेजिंग फ़ॉरवर्ड",
+    "Messaging · voice note": "मैसेजिंग · वॉइस नोट", "Social post": "सोशल पोस्ट",
+    "Video feed · audio": "वीडियो फ़ीड · ऑडियो" };
+  function whenHi(w) { return w.replace("min ago", "मिनट पहले").replace("hrs ago", "घंटे पहले").replace("hr ago", "घंटा पहले"); }
+  function confLabel(res) {
+    var hi = state.lang === "hi";
+    if (res.verdict === "uncertain") return hi ? "मानव-जाँच का आत्मविश्वास" : "escalation confidence";
+    return hi ? "आत्मविश्वास" : "confidence";
+  }
   var $ = function (id) { return document.getElementById(id); };
   var ICONS = {
     video: '<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#f0abfc" stroke-width="1.8"/><path d="M10 9.2 L15.5 12 L10 14.8 Z" fill="#f0abfc"/></svg>',
@@ -602,9 +678,10 @@ if (typeof document !== "undefined") {
   function fmt(n){return n>=1000000?(n/1000000).toFixed(1)+"M":n>=1000?Math.round(n/1000)+"k":String(n);}
 
   function renderStages() {
+    var hi = state.lang === "hi";
     $("stages").innerHTML = STAGES.map(function (s, i) {
-      return '<div class="stage" id="stage-' + i + '"><div class="n">AGENT 0' + (i + 1) + '</div>' +
-             '<div class="t">' + esc(s.t) + '</div><div class="d">' + esc(s.d) + '</div></div>';
+      return '<div class="stage" id="stage-' + i + '"><div class="n">' + (hi ? "एजेंट" : "AGENT") + ' 0' + (i + 1) + '</div>' +
+             '<div class="t">' + esc(hi ? s.th : s.t) + '</div><div class="d">' + esc(hi ? s.dh : s.d) + '</div></div>';
     }).join("");
   }
 
@@ -620,12 +697,27 @@ if (typeof document !== "undefined") {
              "<td>" + esc(hi && s.fh ? s.fh : s.f) + "</td>" +
              "<td class='dir " + cls + "'>" + dir + "<br><span style='color:var(--ink-faint)'>" + wtxt + "</span></td></tr>";
     }).join("");
+    var agreePct = (res.agreement * 100).toFixed(1);
+    var covPct = Math.round(res.coverage * 100);
+    var confMath = res.verdict === "uncertain"
+      ? (hi ? "मानव-जाँच आत्मविश्वास " : "escalation confidence ") + res.confidence + "% = (1 − " +
+        (hi ? "सहमति " : "agreement ") + agreePct + "%) × " +
+        (hi ? "कवरेज-कारक " : "coverage factor ") + res.covFactor.toFixed(3) +
+        " (0.7 + 0.3×" + covPct + "%) — " +
+        (hi ? "यह मानव-निर्णय की ज़रूरत पर आत्मविश्वास है, किसी निर्णय पर नहीं"
+            : "confidence that a human must decide, not in a verdict")
+      : (hi ? "आत्मविश्वास " : "confidence ") + res.confidence + "% = " +
+        (hi ? "सहमति " : "agreement ") + agreePct + "% × " +
+        (hi ? "कवरेज-कारक " : "coverage factor ") + res.covFactor.toFixed(3) +
+        " (0.7 + 0.3×" + covPct + "%), " + (hi ? "अधिकतम 97%" : "capped 97%");
     var fusion = "log-odds L = " + res.logOdds.toFixed(2) +
       "  →  P(manipulated) = " + Math.min(99, Math.max(1, Math.round(res.posterior * 100))) + "%" +
-      "  ·  evidence coverage " + Math.round(res.coverage * 100) + "%" +
-      "  ·  abstain band 35–65%" +
-      "  ·  card confidence = signal agreement × evidence coverage, capped 97%" +
-      "  ·  hand-weighted log-odds (Round-1); learned stacker + Platt calibration at finale";
+      "  ·  " + (hi ? "सबूत कवरेज " : "evidence coverage ") + covPct + "%" +
+      "  ·  " + (hi ? "अनिश्चितता बैंड" : "abstain band") + " 35–65%" +
+      "  ·  " + (hi ? "सहमति = |2P−1|" : "agreement = |2P−1|") +
+      "  ·  " + confMath +
+      "  ·  " + (hi ? "हस्त-भारित log-odds (राउंड-1); फ़ाइनल में learned stacker + Platt calibration"
+                    : "hand-weighted log-odds (Round-1); learned stacker + Platt calibration at finale");
     return "<table><thead><tr><th>" + (hi ? "संकेत" : "Signal") + "</th><th>" + (hi ? "निष्कर्ष (सिम्युलेटेड मान)" : "Finding (simulated value)") + "</th><th>" + (hi ? "दिशा · वज़न" : "Direction · weight") + "</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
       "<div class='fusion'>" + esc(fusion) + "</div>" +
@@ -646,23 +738,24 @@ if (typeof document !== "undefined") {
       var tags = (item.tags || []).map(function (t) { return "<span class='tag'>" + esc(t) + "</span>"; }).join("");
       verdict = "<div class='verdict show'>" +
         "<div class='vrow'><span class='vchip " + res.verdict + "'>" + esc(hi ? VERDICT[res.verdict].hi : VERDICT[res.verdict].en) + "</span>" + tags +
-        "<div class='conf'><div class='lab'><span>" + (hi ? "आत्मविश्वास" : "confidence") + "</span><span>" + res.confidence + "%</span></div>" +
+        "<div class='conf'><div class='lab'><span>" + confLabel(res) + "</span><span>" + res.confidence + "%</span></div>" +
         "<div class='bar'><i class='" + res.verdict + "' style='width:" + res.confidence + "%'></i></div></div></div>" +
-        "<p class='action'><b>" + (hi ? "कार्रवाई:" : "Action:") + "</b> " + esc(item.action) + "</p>" +
+        "<p class='action'><b>" + (hi ? "कार्रवाई:" : "Action:") + "</b> " + esc(hi && item.actionHi ? item.actionHi : item.action) + "</p>" +
         "<button class='ev-toggle' type='button' data-ev='" + item.id + "' aria-expanded='false'>" +
           (hi ? "सबूत-पंजी देखें ▾" : "Evidence ledger ▾") + "</button>" +
         "<div class='evidence' id='ev-" + item.id + "'>" + evidenceHTML(item, res) + "</div>" +
-        "<p class='gt'>ground truth (demo label): <b>" + esc(item.gt) + "</b></p></div>";
+        "<p class='gt'>" + (hi ? "ग्राउंड ट्रुथ (डेमो लेबल):" : "ground truth (demo label):") + " <b>" + esc(item.gt) + "</b></p></div>";
     }
+    var hi2 = state.lang === "hi";
     return "<article class='card' id='card-" + item.id + "' data-id='" + item.id + "'>" +
-      "<div class='card-top'><span class='plat " + item.plat + "'>" + esc(item.platLabel) + "</span>" +
-      "<span class='handle'>" + esc(item.handle) + "</span><span>" + esc(item.when) + "</span>" +
+      "<div class='card-top'><span class='plat " + item.plat + "'>" + esc(hi2 ? (PLAT_HI[item.platLabel] || item.platLabel) : item.platLabel) + "</span>" +
+      "<span class='handle'>" + esc(item.handle) + "</span><span>" + esc(hi2 ? whenHi(item.when) : item.when) + "</span>" +
       "<span class='lang'>" + esc(item.lang) + "</span>" +
-      "<span class='risk'>triage risk <b>" + risk + "</b>/100</span></div>" +
+      "<span class='risk'>" + (hi2 ? "ट्रायज जोखिम" : "triage risk") + " <b>" + risk + "</b>/100</span></div>" +
       "<h3>" + esc(item.title) + "</h3><p class='body'>" + esc(item.body) + "</p>" + media +
-      "<div class='stats'><span>reach <b>" + fmt(item.reach) + "</b></span>" +
-      "<span>velocity <b>" + fmt(item.velocity) + "/hr</b></span>" +
-      "<span>harm class <b>" + item.harm + "/5</b></span></div>" + verdict + "</article>";
+      "<div class='stats'><span>" + (hi2 ? "पहुँच" : "reach") + " <b>" + fmt(item.reach) + "</b></span>" +
+      "<span>" + (hi2 ? "गति" : "velocity") + " <b>" + fmt(item.velocity) + (hi2 ? "/घंटा" : "/hr") + "</b></span>" +
+      "<span>" + (hi2 ? "हानि वर्ग" : "harm class") + " <b>" + item.harm + "/5</b></span></div>" + verdict + "</article>";
   }
 
   function applyFilter() {
@@ -678,9 +771,16 @@ if (typeof document !== "undefined") {
   function renderFeed() {
     $("feed").innerHTML = ITEMS.map(cardHTML).join("");
     document.querySelectorAll("[data-ev]").forEach(function (btn) {
+      var id = btn.getAttribute("data-ev");
+      if (state.openEv[id]) {
+        var p0 = $("ev-" + id);
+        if (p0) { p0.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+          btn.textContent = (state.lang === "hi" ? "सबूत-पंजी देखें " : "Evidence ledger ") + "▴"; }
+      }
       btn.addEventListener("click", function () {
-        var panel = $("ev-" + btn.getAttribute("data-ev"));
+        var panel = $("ev-" + id);
         var open = panel.classList.toggle("open");
+        state.openEv[id] = open;
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = (state.lang === "hi" ? "सबूत-पंजी देखें " : "Evidence ledger ") + (open ? "▴" : "▾");
       });
@@ -703,10 +803,14 @@ if (typeof document !== "undefined") {
     ["manipulated", "authentic", "uncertain", "disclosed"].forEach(function (k) {
       $("c-" + k).textContent = done ? counts[k] : "–";
     });
+    var hiD = state.lang === "hi";
     $("dash-note").textContent = done
-      ? done + " of " + ITEMS.length + " items processed · " + counts.uncertain +
-        " escalated to a human with full evidence ledger · 0 forced verdicts."
-      : "Run the agent to build the picture. Prahari never forces a verdict — weak evidence is escalated to a human.";
+      ? (hiD ? done + " / " + ITEMS.length + " आइटम संसाधित · " + counts.uncertain +
+          " पूरी सबूत-पंजी के साथ मानव को भेजे गए · 0 ज़बरदस्ती निर्णय।"
+        : done + " of " + ITEMS.length + " items processed · " + counts.uncertain +
+          " escalated to a human with full evidence ledger · 0 forced verdicts.")
+      : (hiD ? "स्थिति देखने के लिए एजेंट चलाएँ। प्रहरी कभी ज़बरदस्ती निर्णय नहीं देता — कमज़ोर सबूत मानव को भेजा जाता है।"
+        : "Run the agent to build the picture. Prahari never forces a verdict — weak evidence is escalated to a human.");
     var queue = ITEMS.filter(function (it) {
         var r = state.processed[it.id];
         return r && (r.verdict === "manipulated" || r.verdict === "uncertain");
@@ -715,8 +819,9 @@ if (typeof document !== "undefined") {
       var r = state.processed[it.id];
       return "<div class='qitem" + (r.verdict === "manipulated" ? " red" : "") + "'>" +
         "<div class='qt'>" + esc(it.title) + "</div>" +
-        "<div class='qm'>risk " + riskScore(it) + " · " + VERDICT[r.verdict].en + " · conf " + r.confidence + "%</div></div>";
-    }).join("") : "<p class='empty'>No alerts yet.</p>";
+        "<div class='qm'>" + (hiD ? "जोखिम " : "risk ") + riskScore(it) + " · " +
+        (hiD ? VERDICT[r.verdict].hi : VERDICT[r.verdict].en) + " · " + confLabel(r) + " " + r.confidence + "%</div></div>";
+    }).join("") : "<p class='empty'>" + UI[state.lang].noAlerts + "</p>";
   }
 
   function setStage(i, cls) {
@@ -737,7 +842,15 @@ if (typeof document !== "undefined") {
     return res;
   }
 
-  function refresh() { renderFeed(); renderDash(); }
+  function updateControls() {
+    var done = Object.keys(state.processed).length >= ITEMS.length;
+    var u = UI[state.lang];
+    var run = $("btn-run"), stepB = $("btn-step");
+    if (run) { run.disabled = state.running || done; run.textContent = done ? u.done : u.run; }
+    if (stepB) { stepB.disabled = state.running || done; stepB.textContent = done ? u.done : u.step; }
+    var rst = $("btn-reset"); if (rst) rst.textContent = u.reset;
+  }
+  function refresh() { renderFeed(); renderDash(); updateControls(); }
 
   function runAll(instant) {
     if (state.running) return;
@@ -757,7 +870,7 @@ if (typeof document !== "undefined") {
     function next() {
       if (idx >= pending.length) {
         state.running = false;
-        $("btn-run").disabled = false; $("btn-step").disabled = false;
+        refresh();
         setStage(STAGES.length - 1, "done"); setStage(-1, "active");
         logLine("Run complete: " + ITEMS.length + " items, situational picture updated.");
         return;
@@ -789,9 +902,9 @@ if (typeof document !== "undefined") {
   }
 
   function reset() {
-    state.processed = {}; state.order = [];
+    state.processed = {}; state.order = []; state.openEv = {};
     setStage(0, "reset");
-    $("log").innerHTML = "<span class='t'>--:--:--</span> Prahari idle. Awaiting run.";
+    $("log").innerHTML = "<span class='t'>--:--:--</span> " + UI[state.lang].logIdle;
     $("log").dataset.empty = "1";
     refresh();
   }
@@ -801,7 +914,12 @@ if (typeof document !== "undefined") {
     $("lang-en").classList.toggle("on", lang === "en");
     $("lang-hi").classList.toggle("on", lang === "hi");
     document.documentElement.lang = lang === "hi" ? "hi" : "en";
-    renderFeed();
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = UI[lang][el.getAttribute("data-i18n")];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    renderStages();
+    refresh();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -831,13 +949,16 @@ if (typeof document !== "undefined") {
       runAll(true);
       var openId = q.get("open");
       if (openId) {
+        state.openEv[openId] = true;
         var panel = $("ev-" + openId);
         if (panel) panel.classList.add("open");
       }
       window.__prahariResults = ITEMS.map(function (it) {
         var r = state.processed[it.id];
         return { id: it.id, verdict: r.verdict, posterior: +r.posterior.toFixed(3),
-                 coverage: +r.coverage.toFixed(3), confidence: r.confidence, risk: riskScore(it) };
+                 coverage: +r.coverage.toFixed(3), confidence: r.confidence,
+                 agreement: +r.agreement.toFixed(3), covFactor: +r.covFactor.toFixed(3),
+                 risk: riskScore(it) };
       });
       document.title = "PRAHARI-AUTORUN-DONE";
     }

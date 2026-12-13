@@ -10,9 +10,12 @@ Abhi Yadav, BTech CSE, GOEL Institute of Technology and Management, Lucknow
 Prahari is an autonomous verification agent for a **simulated** multi-platform feed
 (social posts, messaging forwards, video and audio). Seven specialised agents —
 Ingest → Triage → Provenance → Forensics → Cross-verify → Verdict → Alert — turn
-each feed item into an **auditable verdict**: verdict + confidence (signal
-agreement × evidence coverage, capped at 97%; true calibration via Platt
-scaling is the finale upgrade) +
+each feed item into an **auditable verdict**: verdict + confidence
+(agreement |2P−1| × coverage factor 0.7 + 0.3×coverage, capped at 97% —
+missing evidence discounts confidence by up to 30%, it never zeroes it;
+escalated items show *escalation confidence*, (1 − agreement) × coverage
+factor: confidence that a human must decide, not in a verdict; true
+calibration via Platt scaling is the finale upgrade) +
 a full evidence ledger a judge or fact-checker can inspect signal by signal.
 
 ## Why it is built this way
